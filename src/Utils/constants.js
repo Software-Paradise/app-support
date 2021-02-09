@@ -1,0 +1,124 @@
+import Asyncstorage from '@react-naive/async-storage'
+import { Platform, StatusBar, Dimensions, StyleSheet, Alert } from 'react-native'
+
+// Import functions
+import Axios from 'axios'
+import { PERMISSIONS, check, RESULTS, request } from 'react-native-permissions'
+import { isIphoneX } from 'react-native-iphone-x-helper'
+import moment from 'moment'
+
+// Redux Store
+
+// Constanst
+const keyStorege = '@storage'
+
+const { height, width } = Dimensions.get('window')
+const standardLength = width > height ? width : height
+
+const offset = width > height ? 0 : Platform.OS === 'ios' ? 78 : StatusBar.currentHeight
+
+const deviceHeight = isIphoneX() || Platform.OS === 'android' ? standardLength - offset : standardLength
+
+// guideline height for standard 5" device screen is 680
+export const RFValue = (fontSize = 0, standardScreenHeight = 680) => {
+    const heightPercent = (fontSize * deviceHeight) / standardScreenHeight
+    return Math.round(heightPercent)
+}
+
+export const Colors = {
+    colorMain: '#131313',
+    colorCardClient: '#4A4A4A',
+    colorCardSupport: '#2A2A2A',
+    colorSubtitle: '#B3B3B3',
+    colorPrincipalTitle: '#FFFFFF',
+    colorIcons: '#5077DE'
+}
+
+/**Muestra una notificacion con estilo global */
+export const showNotification = (message = "", type = "info" | "error" | "warning") => {
+    showMessage({
+        message: "Speed Tradings",
+        description: message,
+        color: "#FFF",
+        backgroundColor: "#EE5A24",
+        icon: "warning",
+        duration: 10000,
+    })
+}
+
+
+/**Setea los datos de api storage modo encriptado */
+export const setStorage = async (json = {}) => {
+    const data = JSON.stringify(json)
+
+    await Asyncstorage.setItem(keyStorage, data)
+}
+
+/** Elimina el api storage de localstorage */
+export const deleteStorage = async () => {
+    await Asyncstorage.removeItem(keyStorage)
+}
+
+/**Desencripta el api storage del dashboard y lo retorna */
+export const getStorage = async () => {
+    const storage = await Asyncstorage.getItem(keyStorage)
+
+    if (storage) {
+        return JSON.parse(storage)
+    } else {
+        return {}
+    }
+}
+
+/**
+ * Reducer para estados generales
+ * 
+ * @param {*} state 
+ * @param {*} action 
+ */
+export const reducer = (state, action) => {
+    return {
+        ...state,
+        [action.type]: action.payload
+    }
+}
+
+/**
+ * Funcion que retorna las cabeceras de la peticions
+ */
+export const getHeaders = () => {
+    const { token } = storeRedux.getState().globalStorage
+
+    return {
+        headers: {
+            "x-auth-token": token
+        }
+    }
+}
+
+/**Metodo tradicional para verificar los permisos de la camara */
+export const checkPermissionCamera = () => new Promise(async (resolve, reject) => {
+    try {
+        await request(PERMISSIONS.ANDROID.CAMERA)
+        const result = await check(PERMISSIONS.ANDROID.CAMERA)
+
+        // verificamos los tres posibles errores de permisos
+        switch (result) {
+            case RESULTS.DENIED: {
+                throw String("Permiso de camara denegado")
+            }
+
+            case RESULTS.BLOCKED: {
+                throw String("El permiso está denegado y ya no se puede solicitar")
+            }
+
+            case RESULTS.UNAVAILABLE: {
+                throw String("Esta función no está disponible")
+            }
+        }
+
+        resolve()
+    } catch (error) {
+        reject(error)
+    }
+})
