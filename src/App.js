@@ -7,6 +7,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 
 // Import View
 import Home from './Views/index'
+import InputMessage from './Components/ImputMessage/ImputMessage'
 
 const Stack = createStackNavigator();
 
@@ -19,6 +20,7 @@ const App = () => {
         <Stack.Navigator initialRouterName='Home' screenOptions={{ headerShown: false }}>
           <Stack.Screen name='Home' component={Home} options={{ headerShown: false }} />
         </Stack.Navigator>
+        <InputMessage />
       </NavigationContainer>
     </>
   )

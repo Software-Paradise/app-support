@@ -1,4 +1,4 @@
-import Asyncstorage from '@react-naive/async-storage'
+import Asyncstorage from '@react-native-community/async-storage'
 import { Platform, StatusBar, Dimensions, StyleSheet, Alert } from 'react-native'
 
 // Import functions
@@ -32,6 +32,48 @@ export const Colors = {
     colorSubtitle: '#B3B3B3',
     colorPrincipalTitle: '#FFFFFF',
     colorIcons: '#5077DE'
+}
+
+
+const buttonStyle = {
+    alignItems: "center",
+    borderRadius: 25,
+    justifyContent: "center",
+    padding: 8,
+}
+
+export const GlobalStyles = {
+    superContainer: {
+        flex: 1,
+    },
+
+    button: buttonStyle,
+
+    textInput: {
+        backgroundColor: Colors.colorMain,
+        borderRadius: 40,
+        color: '#FFF',
+        padding: RFValue(8),
+    },
+
+    textButton: {
+        color: Colors.colorMain,
+        fontWeight: 'bold',
+        fontSize: Platform.OS === "ios" ? RFValue(14) : RFValue(18),
+        textTransform: "uppercase",
+    },
+
+    buttonPrimaryLine: {
+        ...buttonStyle,
+        borderWidth: 1,
+        borderColor: Colors.colorYellow,
+    },
+
+    textButtonPrimaryLine: {
+        color: Colors.colorIcons,
+        fontSize: Platform.OS === "ios" ? RFValue(14) : RFValue(18),
+        //textTransform: "uppercase",
+    },
 }
 
 /**Muestra una notificacion con estilo global */
