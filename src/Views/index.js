@@ -1,17 +1,20 @@
 import React from 'react'
-import { View, Text } from 'react-native'
+import { View, ScrollView } from 'react-native'
 
 // Import Components
 import Container from '../Components/Container/container'
 import CardSupport from '../Components/CardSupport/CardSupoort'
-import InputMessage from '../Components/ImputMessage/ImputMessage'
+import FormSupport from '../Components/FormSupport/FormSupport'
 
 const Home = () => {
     return (
         <Container>
-            <View style={{ padding: 10 }}>
-                <CardSupport />
-            </View>
+            <ScrollView>
+                <View style={{ padding: 10 }}>
+                    <CardSupport />
+                    <FormSupport />
+                </View>
+            </ScrollView>
         </Container>
     )
 }

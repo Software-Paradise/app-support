@@ -31,7 +31,8 @@ export const Colors = {
     colorCardSupport: '#2A2A2A',
     colorSubtitle: '#B3B3B3',
     colorPrincipalTitle: '#FFFFFF',
-    colorIcons: '#5077DE'
+    colorIcons: '#5077DE',
+    colorError:'#c0392b'
 }
 
 
@@ -72,7 +73,13 @@ export const GlobalStyles = {
     textButtonPrimaryLine: {
         color: Colors.colorIcons,
         fontSize: Platform.OS === "ios" ? RFValue(14) : RFValue(18),
+        //textTransform: "uppercase", 
+    },
+    textButtonSecundariLine: {
+        color: Colors.colorIcons,
+        fontSize: Platform.OS === "ios" ? RFValue(14) : RFValue(18),
         //textTransform: "uppercase",
+        textDecorationLine:"underline" 
     },
 }
 
