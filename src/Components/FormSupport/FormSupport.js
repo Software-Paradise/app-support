@@ -79,6 +79,7 @@ const FormSupport = () => {
                         style={styles.titleInput}
                         value={subjet}
                         onChangeText={setSubjet}
+                        multiline={true}
                     />
                 </View>
 
@@ -134,6 +135,7 @@ const styles = StyleSheet.create({
         borderColor: Colors.colorCardSupport,
         borderBottomColor: Colors.colorCardClient,
         padding: RFValue(5),
+        color:'#FFFF'
     },
     row: {
         alignItems: "center",

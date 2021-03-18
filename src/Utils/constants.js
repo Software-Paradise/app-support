@@ -2,7 +2,7 @@ import Asyncstorage from '@react-native-community/async-storage'
 import { Platform, StatusBar, Dimensions, StyleSheet, Alert } from 'react-native'
 
 // Import functions
-import Axios from 'axios'
+import axios from 'axios'
 import { PERMISSIONS, check, RESULTS, request } from 'react-native-permissions'
 import { isIphoneX } from 'react-native-iphone-x-helper'
 import moment from 'moment'
@@ -10,7 +10,7 @@ import moment from 'moment'
 // Redux Store
 
 // Constanst
-const keyStorege = '@storage'
+const keyStorage = '@storage'
 
 const { height, width } = Dimensions.get('window')
 const standardLength = width > height ? width : height
@@ -52,9 +52,9 @@ export const GlobalStyles = {
 
     textInput: {
         backgroundColor: Colors.colorMain,
-        borderRadius: 40,
+        borderRadius: 7,
         color: '#FFF',
-        padding: RFValue(8),
+        padding: RFValue(10),
     },
 
     textButton: {
@@ -82,6 +82,29 @@ export const GlobalStyles = {
         textDecorationLine:"underline" 
     },
 }
+
+const PORT = "3085"
+
+/**Direction for server */
+export const serverAddress = Platform.OS === "ios" ? `http://localhost:${PORT}` : `http://192.168.0.125:${PORT}`
+
+export const Petition = axios.create({
+    baseURL: serverAddress,
+    validateStatus: (status) => {
+        if (status === 401) {
+            Alert.alert("AlyPay", "Tu sesion ha caducado", [
+                {
+                    text: "Ok",
+                    onPress: () => logOutApp()
+                }
+            ])
+
+            return true
+        } else {
+            return (status >= 200 && status < 300)
+        }
+    }
+})
 
 /**Muestra una notificacion con estilo global */
 export const showNotification = (message = "", type = "info" | "error" | "warning") => {

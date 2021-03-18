@@ -7,7 +7,6 @@ import { RFValue, Colors, GlobalStyles } from '../../Utils/constants'
 // Import Components
 import Icon from 'react-native-vector-icons/Feather'
 
-
 const ImputMessage = () => {
     return (
         <View styles={styles.container}>
@@ -18,7 +17,7 @@ const ImputMessage = () => {
                     </TouchableOpacity>
 
                     <TextInput
-                        style={[GlobalStyles.textInput, { flex: 1, padding:10 }]}
+                        style={[GlobalStyles.textInput, { flex: 1 }]}
                         placeholder='aasadad'
                         placeholderTextColor={Colors.colorSubtitle}
                         multiline={true}
