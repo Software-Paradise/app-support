@@ -1,68 +1,56 @@
-import React from 'react'
-import { View, TextInput, Text, StyleSheet, TouchableOpacity, Platform } from 'react-native'
+import React, { useState } from 'react'
+import { View, TextInput, TouchableOpacity, Text } from 'react-native'
 
 // Import functions and constants
 import { RFValue, Colors, GlobalStyles } from '../../Utils/constants'
-
+// Import Styles
+import { InputMessageS } from '../../styles/components/inputMessageS'
 // Import Components
 import Icon from 'react-native-vector-icons/Feather'
+import ModalChat from '../../Components/OptionModal/OptionModal'
+
 
 const ImputMessage = () => {
+
+    const [isVisibleModal, setVisibleModal] = useState(false)
+
+    const closeModal = () => setVisibleModal(false)
+
     return (
-        <View styles={styles.container}>
-            <View style={styles.subContainer}>
-                <View style={styles.containerButtons}>
-                    <TouchableOpacity style={styles.button}>
+        <View styles={InputMessageS.container}>
+            <View style={InputMessageS.subContainer}>
+                <View style={InputMessageS.containerButtons}>
+                    <TouchableOpacity style={InputMessageS.button} onPress={() => setVisibleModal(true)}>
                         <Icon name="plus" color={Colors.colorIcons} size={30} />
                     </TouchableOpacity>
 
                     <TextInput
                         style={[GlobalStyles.textInput, { flex: 1 }]}
-                        placeholder='aasadad'
+                        placeholder='Ingrese su texto aquí'
                         placeholderTextColor={Colors.colorSubtitle}
                         multiline={true}
                     />
 
-                    <TouchableOpacity style={styles.button}>
+                    <TouchableOpacity style={InputMessageS.button}>
                         <Icon name="send" color={Colors.colorIcons} size={RFValue(30)} />
                     </TouchableOpacity>
+
+                    <ModalChat isVisibleModal={isVisibleModal} closeModal={closeModal}/>
+
+                    {/* <Modal backdropOpacity={0} isVisible={isVisibleModal} onBackButtonPress={() => setVisibleModal(false)} onBackdropPress={() => setVisibleModal(false)}>
+                        <View style={{ backgroundColor: 'gray', width: '100%', height: '100%', }}>
+                            <Text>I am the modal content!</Text>
+
+                            <TouchableOpacity style={{ backgrounxdColor: '#fff', width: 50, height: 50 }}>
+                                <Text style={{ color: 'black' }}>Adios</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </Modal> */}
+
                 </View>
             </View>
         </View>
     )
 }
-
-const styles = StyleSheet.create({
-    container: {
-        overflow: "hidden",
-        position: "absolute",
-        bottom: 0,
-        width: "100%",
-        zIndex: 100,
-    },
-    subContainer: {
-        backgroundColor: Platform.OS === "ios" ? "transparent" : Colors.colorCardSupport,
-        position: "relative",
-    },
-    containerButtons: {
-        alignSelf: "center",
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center",
-        width: "100%",
-        paddingTop: 5,
-        paddingBottom: 5
-    },
-    button: {
-        justifyContent: "center",
-        alignItems: "center",
-        flexDirection: "column",
-        // backgroundColor: "rgba(255, 255, 255, 0.1)",
-        padding: RFValue(5),
-        margin: RFValue(5)
-        //flex: 1,
-    },
-
-})
 
 export default ImputMessage

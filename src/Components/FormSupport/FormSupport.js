@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
-import { View, Text, StyleSheet, TextInput, TouchableOpacity } from 'react-native'
+import { View, Text, TextInput, TouchableOpacity } from 'react-native'
 
 // Import Constanst
-import { RFValue, Colors, GlobalStyles, showNotification } from '../../Utils/constants'
-
+import { Colors, GlobalStyles, showNotification } from '../../Utils/constants'
+// Import Styles
+import { FormSupportS } from '../../styles/components/formSupportS' 
 
 const FormSupport = () => {
     const [name, setName] = useState('')
@@ -20,20 +21,20 @@ const FormSupport = () => {
     }
 
     return (
-        <View style={styles.container}>
-            <View style={styles.card}>
-                <View style={styles.containerTitle}>
-                    <Text style={styles.title}>Hola</Text>
-                    <Text style={styles.titleDescription}>Hola, porfavor complete el siguiente formulario para recibir soporte tecnico</Text>
+        <View style={FormSupportS.container}>
+            <View style={FormSupportS.card}>
+                <View style={FormSupportS.containerTitle}>
+                    <Text style={FormSupportS.title}>Hola</Text>
+                    <Text style={FormSupportS.titleDescription}>Hola, porfavor complete el siguiente formulario para recibir soporte tecnico</Text>
                 </View>
 
-                <View style={styles.containerInput}>
-                    <View style={styles.row}>
-                        <Text style={styles.title}>Nombre:</Text>
+                <View style={FormSupportS.containerInput}>
+                    <View style={FormSupportS.row}>
+                        <Text style={FormSupportS.title}>Nombre:</Text>
                     </View>
 
                     <TextInput
-                        style={styles.titleInput}
+                        style={FormSupportS.titleInput}
                         placeholder='Ingrese su nombre'
                         placeholderTextColor={Colors.colorSubtitle}
                         value={name}
@@ -41,13 +42,13 @@ const FormSupport = () => {
                     />
                 </View>
 
-                <View style={styles.containerInput}>
-                    <View style={styles.row}>
-                        <Text style={styles.title}>Apellido:</Text>
+                <View style={FormSupportS.containerInput}>
+                    <View style={FormSupportS.row}>
+                        <Text style={FormSupportS.title}>Apellido:</Text>
                     </View>
 
                     <TextInput
-                        style={styles.titleInput}
+                        style={FormSupportS.titleInput}
                         placeholder='Ingrese su apellido'
                         placeholderTextColor={Colors.colorSubtitle}
                         value={lastName}
@@ -55,13 +56,13 @@ const FormSupport = () => {
                     />
                 </View>
 
-                <View style={styles.containerInput}>
-                    <View style={styles.row}>
-                        <Text style={styles.title}>Correo:</Text>
+                <View style={FormSupportS.containerInput}>
+                    <View style={FormSupportS.row}>
+                        <Text style={FormSupportS.title}>Correo:</Text>
                     </View>
 
                     <TextInput
-                        style={styles.titleInput}
+                        style={FormSupportS.titleInput}
                         placeholder='Ingrese su correo'
                         placeholderTextColor={Colors.colorSubtitle}
                         keyboardType='email-address'
@@ -70,20 +71,20 @@ const FormSupport = () => {
                     />
                 </View>
 
-                <View style={styles.containerInput}>
-                    <View style={styles.row}>
-                        <Text style={styles.title}>Asunto:</Text>
+                <View style={FormSupportS.containerInput}>
+                    <View style={FormSupportS.row}>
+                        <Text style={FormSupportS.title}>Asunto:</Text>
                     </View>
 
                     <TextInput
-                        style={styles.titleInput}
+                        style={FormSupportS.titleInput}
                         value={subjet}
                         onChangeText={setSubjet}
                         multiline={true}
                     />
                 </View>
 
-                <View style={styles.containerButtons}>
+                <View style={FormSupportS.containerButtons}>
                     <TouchableOpacity>
                         <Text style={GlobalStyles.textButtonSecundariLine}>Enviar</Text>
                     </TouchableOpacity>
@@ -92,61 +93,5 @@ const FormSupport = () => {
         </View>
     )
 }
-
-const styles = StyleSheet.create({
-    container: {
-        //flex: 1,
-        padding: RFValue(10),
-        flexDirection: 'row',
-        justifyContent: 'flex-start',
-        width: '70%'
-    },
-    containerTitle: {
-        justifyContent: 'flex-start'
-    },
-    containerInput: {
-        flexDirection: "column",
-        width: "100%",
-        marginVertical: 10,
-    },
-    containerButtons: {
-        justifyContent: 'center',
-        alignItems: 'center'
-    },
-    card: {
-        backgroundColor: Colors.colorCardSupport,
-        borderRadius: 5,
-        borderWidth: 1,
-        borderColor: Colors.colorCardSupport,
-        //marginHorizontal: RFValue(10),
-        padding: RFValue(10),
-    },
-    title: {
-        color: Colors.colorSubtitle,
-        fontSize: RFValue(12),
-    },
-    titleDescription: {
-        color: Colors.colorPrincipalTitle,
-        fontSize: RFValue(15),
-        textAlign: 'justify'
-    },
-    titleInput: {
-        borderWidth: 0.5,
-        borderColor: Colors.colorCardSupport,
-        borderBottomColor: Colors.colorCardClient,
-        padding: RFValue(5),
-        color:'#FFFF'
-    },
-    row: {
-        alignItems: "center",
-        position: "relative",
-        // marginBottom: 5,
-        flexDirection: "row",
-    },
-    textError: {
-        color: Colors.colorError,
-        fontSize: RFValue(12)
-    }
-})
 
 export default FormSupport

@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { GlobalStyles, Colors } from '../../Utils/constants'
+import { GlobalStyles, } from '../../Utils/constants'
 
 // Import Components
 import { SafeAreaView } from 'react-native'

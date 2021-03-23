@@ -1,8 +1,11 @@
 import React from 'react'
-import { View, Text, StyleSheet, Image, TouchableOpacity, Platform, FlatList } from 'react-native'
+import { View, Text, FlatList } from 'react-native'
 
 // Import Constanst
-import { RFValue, Colors, GlobalStyles } from '../../Utils/constants'
+import { RFValue, } from '../../Utils/constants'
+
+// Import Styles
+import { ChatListS } from '../../styles/components/chatListS'
 
 const ChatList = () => {
 
@@ -39,15 +42,15 @@ const ChatList = () => {
 
     const message = ({ item }) => {
         return (
-            <View style={styles.container}>
-                <View style={item.user != 1 ? styles.messageClient : styles.messageSupport}>
+            <View style={ChatListS.container}>
+                <View style={item.user != 1 ? ChatListS.messageClient : ChatListS.messageSupport}>
                     <View style={{alignSelf:'flex-start'}}>
                         <Text style={{ fontSize: RFValue(10) }}>{item.title}</Text>
                     </View>
 
                     <View style={{width:'70%'}}>
-                        <Text>{item.message}</Text>
-                        <Text style={styles.time}>{item.date}</Text>
+                        <Text style={ChatListS.titleDescription}>{item.message}</Text>
+                        <Text style={ChatListS.time}>{item.date}</Text>
                     </View>
                 </View>
             </View>
@@ -63,36 +66,5 @@ const ChatList = () => {
     )
 }
 
-const styles = StyleSheet.create({
-    container: {
-        padding: RFValue(10),
-        flexDirection: 'column',
-        width: '100%'
-    },
-    messageClient: {
-        flex: 1,
-        alignSelf: 'flex-start',
-        backgroundColor: Colors.colorCardSupport,
-        borderRadius: 5,
-        borderWidth: 1,
-        borderColor: Colors.colorCardSupport,
-        padding: RFValue(10),
-        //margin:RFValue(5)
-    },
-    messageSupport: {
-        flex: 1,
-        alignSelf: 'flex-end',
-        backgroundColor: Colors.colorCardClient,
-        borderRadius: 5,
-        borderWidth: 1,
-        borderColor: Colors.colorCardClient,
-        padding: RFValue(10),
-        // margin:RFValue(5)
-    },
-    time: {
-        fontSize: RFValue(10),
-        color: "#FFF"
-    }
-})
 
 export default ChatList

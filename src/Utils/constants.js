@@ -46,6 +46,7 @@ const buttonStyle = {
 export const GlobalStyles = {
     superContainer: {
         flex: 1,
+        backgroundColor: Colors.colorMain
     },
 
     button: buttonStyle,
