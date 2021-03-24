@@ -22,7 +22,7 @@ export const OptionModalS = {
     textStyle: {
         alignSelf: 'center',
         textAlign: 'center',
-        color: Colors.colorSubtitle,
+        color: Colors.colorPrincipalTitle,
         fontSize: RFValue(22),
     }
 }

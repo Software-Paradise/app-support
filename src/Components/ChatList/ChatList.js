@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { View, Text, FlatList } from 'react-native'
 
 // Import Constanst
@@ -7,7 +7,9 @@ import { RFValue, } from '../../Utils/constants'
 // Import Styles
 import { ChatListS } from '../../styles/components/chatListS'
 
-const ChatList = () => {
+const ChatList = ({data}) => {
+
+    console.log(data)
 
     const chat = [
         {
@@ -40,7 +42,17 @@ const ChatList = () => {
         }
     ]
 
+
+   // const pushMessage = () => chat.push(message)
+
     const message = ({ item }) => {
+
+        // const [ message, setMessage ] = useState({})
+
+        // const newMessage = (message) => setMessage(message)
+
+        // message != null ? pushMessage() : ''
+
         return (
             <View style={ChatListS.container}>
                 <View style={item.user != 1 ? ChatListS.messageClient : ChatListS.messageSupport}>
