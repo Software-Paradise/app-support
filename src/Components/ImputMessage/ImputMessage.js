@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
-import { View, TextInput, TouchableOpacity, Text } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { View, TextInput, TouchableOpacity } from 'react-native'
 
 // Import functions and constants
 import { RFValue, Colors, GlobalStyles } from '../../Utils/constants'
@@ -10,17 +9,13 @@ import { InputMessageS } from '../../styles/components/inputMessageS'
 import Icon from 'react-native-vector-icons/Feather'
 import ModalChat from '../../Components/OptionModal/OptionModal'
 
-
-const ImputMessage = () => {
+const ImputMessage = ({ setNewMessage }) => {
 
     const [isVisibleModal, setVisibleModal] = useState(false)
-    const [isNewMessage, setNewMessage] = useState('')
-
-    const navigation = useNavigation(isNewMessage)
+    const [value, setValue] = useState('')
 
     const updatemessage = () => {
-        console.log(`Input: ${isNewMessage}`)
-        navigation.navigate('Home', { data: isNewMessage })
+        setNewMessage(value)
     }
 
     const closeModal = () => setVisibleModal(false)
@@ -35,8 +30,8 @@ const ImputMessage = () => {
 
                     <TextInput
                         style={[GlobalStyles.textInput, { flex: 1 }]}
-                        value={isNewMessage}
-                        onChangeText={setNewMessage}
+                        value={value}
+                        onChangeText={setValue}
                         placeholder='Ingrese su texto aquí'
                         placeholderTextColor={Colors.colorSubtitle}
                         multiline={true}
@@ -48,16 +43,6 @@ const ImputMessage = () => {
                     </TouchableOpacity>
 
                     <ModalChat isVisibleModal={isVisibleModal} closeModal={closeModal} />
-
-                    {/* <Modal backdropOpacity={0} isVisible={isVisibleModal} onBackButtonPress={() => setVisibleModal(false)} onBackdropPress={() => setVisibleModal(false)}>
-                        <View style={{ backgroundColor: 'gray', width: '100%', height: '100%', }}>
-                            <Text>I am the modal content!</Text>
-
-                            <TouchableOpacity style={{ backgrounxdColor: '#fff', width: 50, height: 50 }}>
-                                <Text style={{ color: 'black' }}>Adios</Text>
-                            </TouchableOpacity>
-                        </View>
-                    </Modal> */}
 
                 </View>
             </View>

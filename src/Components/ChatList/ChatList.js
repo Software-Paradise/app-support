@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect } from 'react'
 import { View, Text, FlatList } from 'react-native'
 
 // Import Constanst
@@ -7,9 +7,9 @@ import { RFValue, } from '../../Utils/constants'
 // Import Styles
 import { ChatListS } from '../../styles/components/chatListS'
 
-const ChatList = ({data}) => {
+const ChatList = ({ isNewMessage }) => {
 
-    console.log(data)
+    console.log(isNewMessage)
 
     const chat = [
         {
@@ -43,7 +43,18 @@ const ChatList = ({data}) => {
     ]
 
 
-   // const pushMessage = () => chat.push(message)
+    useEffect(() => {
+        isNewMessage != '' ?
+            (chat.push({ title: 'Yo', message: isNewMessage, date: new Date().getHours(), user: 1 })) : ''
+        console.log(chat)
+    })
+    // useEffect(() => {
+    //     if (isNewMessage.lengh != 0) {
+    //         isNewMessage != '' ?
+    //         (chat.push({ title: 'Yo', message: isNewMessage, date: new Date().getHours(), user: 1 })) : ''
+    //         console.log(chat)
+    //     }
+    // }, [isNewMessage])
 
     const message = ({ item }) => {
 
@@ -56,11 +67,11 @@ const ChatList = ({data}) => {
         return (
             <View style={ChatListS.container}>
                 <View style={item.user != 1 ? ChatListS.messageClient : ChatListS.messageSupport}>
-                    <View style={{alignSelf:'flex-start'}}>
+                    <View style={{ alignSelf: 'flex-start' }}>
                         <Text style={{ fontSize: RFValue(10) }}>{item.title}</Text>
                     </View>
 
-                    <View style={{width:'70%'}}>
+                    <View style={{ width: '70%' }}>
                         <Text style={ChatListS.titleDescription}>{item.message}</Text>
                         <Text style={ChatListS.time}>{item.date}</Text>
                     </View>
