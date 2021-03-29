@@ -1,10 +1,10 @@
 import React, {useState} from 'react'
-import { StatusBar } from 'react-native'
+// import { StatusBar } from 'react-native'
 
 // Import Navigation
-import 'react-native-gesture-handler';
-import { NavigationContainer } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
+// import 'react-native-gesture-handler';
+// import { NavigationContainer } from '@react-navigation/native';
+// import { createStackNavigator } from '@react-navigation/stack';
 
 // Import View
 import Home from './Views/index'
@@ -14,7 +14,7 @@ import { ChatContext } from './hooks/chatContext'
 import Chat from './Views/chat'
 
 
-const Stack = createStackNavigator();
+// const Stack = createStackNavigator();
 
 const App = () => {
 

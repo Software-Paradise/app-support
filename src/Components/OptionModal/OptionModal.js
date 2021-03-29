@@ -3,7 +3,6 @@ import { View, Text, TouchableOpacity } from 'react-native'
 
 import { RFValue, Colors, checkPermissionCamera } from '../../Utils/constants'
 
-import Modal from 'react-native-modal'
 import Icon from 'react-native-vector-icons/Feather'
 
 import { OptionModalS } from '../../styles/components/optionModalS'
@@ -23,7 +22,7 @@ const optionsOpenCamera = {
     }
 }
 
-const Modalchat = ({ isVisibleModal, closeModal }) => {
+const Modalchat = ({ closeModal }) => {
 
     const uploadImageCamera = async () => {
         try {
@@ -44,38 +43,27 @@ const Modalchat = ({ isVisibleModal, closeModal }) => {
     }
 
     return (
-        <View>
-            <Modal
-                style={OptionModalS.modalStyle}
-                animationInTiming={100}
-                animationOutTiming={100}
-                isVisible={isVisibleModal}
-                onBackButtonPress={closeModal}
-                backdropOpacity={0}
-                onBackdropPress={closeModal}
-                hideModalContentWhileAnimating={true}>
-                <View style={OptionModalS.container}>
-                    <TouchableOpacity
-                        style={OptionModalS.bottomOption}
-                        onPress={uploadImageGalery}>
-                        <Icon name="image" color={Colors.colorIcons} size={RFValue(30)} />
-                        <Text style={OptionModalS.textStyle}> Imagenes</Text>
-                    </TouchableOpacity>
+        <View style={OptionModalS.container}>
+            <TouchableOpacity
+                style={OptionModalS.bottomOption}
+                onPress={uploadImageGalery}>
+                <Icon name="image" color={Colors.colorIcons} size={RFValue(26)} />
+                <Text style={OptionModalS.textStyle}> Imagenes</Text>
+            </TouchableOpacity>
 
-                    <TouchableOpacity
-                        style={OptionModalS.bottomOption}
-                        onPress={uploadImageCamera}>
-                        <Icon name="camera" color={Colors.colorIcons} size={RFValue(30)} />
-                        <Text style={OptionModalS.textStyle}> Tomar foto</Text>
-                    </TouchableOpacity>
+            <TouchableOpacity
+                style={OptionModalS.bottomOption}
+                onPress={uploadImageCamera}>
+                <Icon name="camera" color={Colors.colorIcons} size={RFValue(26)} />
+                <Text style={OptionModalS.textStyle}> Tomar foto</Text>
+            </TouchableOpacity>
 
-                    <TouchableOpacity
-                        style={OptionModalS.bottomOption}>
-                        <Icon name="file" color={Colors.colorIcons} size={RFValue(30)} />
-                        <Text style={OptionModalS.textStyle}> Documentos</Text>
-                    </TouchableOpacity>
-                </View>
-            </Modal>
+            <TouchableOpacity
+                style={OptionModalS.bottomOption}
+                onPress={closeModal}>
+                <Icon name="file" color={Colors.colorIcons} size={RFValue(26)} />
+                <Text style={OptionModalS.textStyle}> Documentos</Text>
+            </TouchableOpacity>
         </View>
     )
 }

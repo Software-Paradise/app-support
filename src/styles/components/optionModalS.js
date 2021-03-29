@@ -9,21 +9,20 @@ export const OptionModalS = {
     },
     bottomOption: {
         padding: RFValue(8),
-        width: '100%',
         borderRadius: 10,
         flexDirection: 'row',
         alignItems: 'center',
     },
     modalStyle: {
         flex: 1,
-        flexDirection: 'column',
-        alignItems: 'center'
+        flexDirection: 'row',
+        backgroundColor: 'white',
     },
     textStyle: {
         alignSelf: 'center',
         textAlign: 'center',
         color: Colors.colorPrincipalTitle,
-        fontSize: RFValue(22),
+        fontSize: RFValue(18),
     }
 }
 

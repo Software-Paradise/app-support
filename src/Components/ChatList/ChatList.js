@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { View, Text, FlatList } from 'react-native'
 
 // Import Constanst
@@ -9,9 +9,7 @@ import { ChatListS } from '../../styles/components/chatListS'
 
 const ChatList = ({ isNewMessage }) => {
 
-    console.log(isNewMessage)
-
-    const chat = [
+    const [chats, setChats] = useState([
         {
             id: 1,
             title: 'Yo',
@@ -40,29 +38,25 @@ const ChatList = ({ isNewMessage }) => {
             date: new Date().getHours(),
             user: 2
         }
-    ]
+    ])
 
 
     useEffect(() => {
-        isNewMessage != '' ?
-            (chat.push({ title: 'Yo', message: isNewMessage, date: new Date().getHours(), user: 1 })) : ''
-        console.log(chat)
-    })
-    // useEffect(() => {
-    //     if (isNewMessage.lengh != 0) {
-    //         isNewMessage != '' ?
-    //         (chat.push({ title: 'Yo', message: isNewMessage, date: new Date().getHours(), user: 1 })) : ''
-    //         console.log(chat)
-    //     }
-    // }, [isNewMessage])
+        const newMessage ={
+            id: 5,
+            title: 'Yo',
+            message: isNewMessage, 
+            date: new Date().getHours(),
+            user: 1
+        }
 
-    const message = ({ item }) => {
+        isNewMessage != ''? setChats([...chats, newMessage]) : console.log('escriba algo que enviar')
 
-        // const [ message, setMessage ] = useState({})
+    },[isNewMessage])
 
-        // const newMessage = (message) => setMessage(message)
+    const message = ({item}) => {
 
-        // message != null ? pushMessage() : ''
+        console.log({item})
 
         return (
             <View style={ChatListS.container}>
@@ -83,7 +77,7 @@ const ChatList = ({ isNewMessage }) => {
     return (
         <FlatList
             keyExtractor={(_, i) => i}
-            data={chat}
+            data={chats}
             renderItem={(item) => message(item)}
         />
     )
