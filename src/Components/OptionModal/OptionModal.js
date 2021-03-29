@@ -7,6 +7,7 @@ import Icon from 'react-native-vector-icons/Feather'
 
 import { OptionModalS } from '../../styles/components/optionModalS'
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
+import DocumentPicker from 'react-native-document-picker'
 
 const optionsOpenCamera = {
     //noData: true,
@@ -41,6 +42,15 @@ const Modalchat = ({ closeModal }) => {
         })
 
     }
+    const uploadDocument = async () => {
+        try {
+            await DocumentPicker.pick({
+                type: [DocumentPicker.types.pdf, DocumentPicker.types.doc, DocumentPicker.types.docx],
+            })
+        } catch (error) {
+            console.log(error)
+        }
+    }
 
     return (
         <View style={OptionModalS.container}>
@@ -60,7 +70,7 @@ const Modalchat = ({ closeModal }) => {
 
             <TouchableOpacity
                 style={OptionModalS.bottomOption}
-                onPress={closeModal}>
+                onPress={uploadDocument}>
                 <Icon name="file" color={Colors.colorIcons} size={RFValue(26)} />
                 <Text style={OptionModalS.textStyle}> Documentos</Text>
             </TouchableOpacity>

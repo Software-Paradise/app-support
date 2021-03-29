@@ -5,7 +5,6 @@ import { View, TextInput, TouchableOpacity } from 'react-native'
 import { RFValue, Colors, GlobalStyles } from '../../Utils/constants'
 // Import Styles
 import { InputMessageS } from '../../styles/components/inputMessageS'
-import { OptionModalS } from '../../styles/components/optionModalS'
 // Import Components
 import Icon from 'react-native-vector-icons/Feather'
 import ModalChat from '../../Components/OptionModal/OptionModal'
