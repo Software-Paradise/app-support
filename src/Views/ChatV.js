@@ -8,7 +8,7 @@ import FormSupport from '../Components/FormSupport/FormSupport'
 import ChatList from '../Components/ChatList/ChatList'
 import InputMessage from '../Components/ImputMessage/ImputMessage'
 
-const Chat = ({isNewMessage, setNewMessage}) => {
+const ChatV = ({ isNewMessage, setNewMessage, isImage, setImage, isDocument, setDocument }) => {
 
     return (
         <>
@@ -18,14 +18,19 @@ const Chat = ({isNewMessage, setNewMessage}) => {
                     <View style={{ padding: 10 }}>
                         <CardSupport />
                         <FormSupport />
-                        <ChatList isNewMessage={isNewMessage}/>
+                        <ChatList isNewMessage={isNewMessage} />
                     </View>
                 </ScrollView>
-                <InputMessage setNewMessage={setNewMessage}/>
+                <InputMessage
+                    setNewMessage={setNewMessage}
+                    isImage={isImage}
+                    setImage={setImage} 
+                    isDocument={isDocument}
+                    setDocument={setDocument}/>
             </Container>
         </>
 
     )
 }
 
-export default Chat
+export default ChatV

@@ -9,21 +9,25 @@ import { InputMessageS } from '../../styles/components/inputMessageS'
 import Icon from 'react-native-vector-icons/Feather'
 import ModalChat from '../../Components/OptionModal/OptionModal'
 
-const ImputMessage = ({ setNewMessage }) => {
+const ImputMessage = ({ setNewMessage, isImage, setImage, isDocument, setDocument }) => {
 
     const [isVisibleModal, setVisibleModal] = useState(false)
     const [value, setValue] = useState('')
 
     const updatemessage = () => {
-        setNewMessage(value)
+        setNewMessage({message: value , uriImage: isImage, documentName: isDocument})
+        setImage('')
+        setDocument('')
     }
-
-    const closeModal = () => setVisibleModal(false)
 
     return (
         <>
             {isVisibleModal &&
-                <ModalChat closeModal={closeModal} />
+                <ModalChat 
+                setImage={setImage} 
+                setVisibleModal={setVisibleModal} 
+                isDocument={isDocument}
+                setDocument={setDocument}/>
             }
             <View style={InputMessageS.subContainer}>
                 <View style={InputMessageS.containerButtons}>
