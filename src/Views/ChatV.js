@@ -18,7 +18,7 @@ const ChatV = ({ isNewMessage, setNewMessage, isImage, setImage, isDocument, set
                     <View style={{ padding: 10 }}>
                         <CardSupport />
                         <FormSupport />
-                        <ChatList isNewMessage={isNewMessage} />
+                        <ChatList isNewMessage={isNewMessage}/>
                     </View>
                 </ScrollView>
                 <InputMessage

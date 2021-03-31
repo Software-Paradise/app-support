@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { View, TextInput, TouchableOpacity } from 'react-native'
+import { View, TextInput, TouchableOpacity, Image } from 'react-native'
 
 // Import functions and constants
 import { RFValue, Colors, GlobalStyles } from '../../Utils/constants'
@@ -8,6 +8,7 @@ import { InputMessageS } from '../../styles/components/inputMessageS'
 // Import Components
 import Icon from 'react-native-vector-icons/Feather'
 import ModalChat from '../../Components/OptionModal/OptionModal'
+import ImageModal from '../../Components/ImageModal/ImageModal'
 
 const ImputMessage = ({ setNewMessage, isImage, setImage, isDocument, setDocument }) => {
 
@@ -15,7 +16,7 @@ const ImputMessage = ({ setNewMessage, isImage, setImage, isDocument, setDocumen
     const [value, setValue] = useState('')
 
     const updatemessage = () => {
-        setNewMessage({message: value , uriImage: isImage, documentName: isDocument})
+        setNewMessage({ message: value, uriImage: isImage, documentName: isDocument })
         setImage('')
         setDocument('')
     }
@@ -23,11 +24,14 @@ const ImputMessage = ({ setNewMessage, isImage, setImage, isDocument, setDocumen
     return (
         <>
             {isVisibleModal &&
-                <ModalChat 
-                setImage={setImage} 
-                setVisibleModal={setVisibleModal} 
-                isDocument={isDocument}
-                setDocument={setDocument}/>
+                <ModalChat
+                    setImage={setImage}
+                    setVisibleModal={setVisibleModal}
+                    isDocument={isDocument}
+                    setDocument={setDocument} />
+            }
+            {isImage != '' &&
+                <ImageModal isImage={isImage}/>
             }
             <View style={InputMessageS.subContainer}>
                 <View style={InputMessageS.containerButtons}>
