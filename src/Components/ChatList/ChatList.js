@@ -60,7 +60,7 @@ const ChatList = ({ isNewMessage }) => {
             user: 1
         }
 
-        isNewMessage.message != '' ? setChats([...chats, newMessage]) : console.log('escriba algo que enviar')
+        isNewMessage.message != '' || isNewMessage.uriImage != '' ? setChats([...chats, newMessage]) : console.log('escriba algo que enviar')
 
     }, [isNewMessage])
 
