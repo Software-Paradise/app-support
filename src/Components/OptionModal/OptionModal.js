@@ -23,33 +23,39 @@ const optionsOpenCamera = {
     }
 }
 
-const Modalchat = ({ closeModal }) => {
+const Modalchat = ({ setImage, setVisibleModal, setDocument }) => {
 
     const uploadImageCamera = async () => {
         try {
             await checkPermissionCamera()
             launchCamera(optionsOpenCamera, (response) => {
                 console.log(response)
+                setImage(response.uri)
             })
         } catch (error) {
             console.log(error)
         }
+        setVisibleModal(false)
     }
     const uploadImageGalery = () => {
 
         launchImageLibrary(optionsOpenCamera, (response) => {
             console.log(response)
+            setImage(response.uri)
         })
-
+        setVisibleModal(false)
     }
     const uploadDocument = async () => {
         try {
-            await DocumentPicker.pick({
+            const res = await DocumentPicker.pick({
                 type: [DocumentPicker.types.pdf, DocumentPicker.types.doc, DocumentPicker.types.docx],
             })
+            console.log(res.name)
+            setDocument(res.name)
         } catch (error) {
             console.log(error)
         }
+        setVisibleModal(false)
     }
 
     return (

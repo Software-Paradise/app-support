@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { View, Text, FlatList } from 'react-native'
+import { View, Text, FlatList, Image } from 'react-native'
 
 // Import Constanst
 import { RFValue, } from '../../Utils/constants'
@@ -15,6 +15,8 @@ const ChatList = ({ isNewMessage }) => {
             title: 'Yo',
             message: 'Hola asdasd ad asdasd asdadad asd ada da',
             date: new Date().getHours(),
+            isImage: '',
+            documentName: '',
             user: 1
         },
         {
@@ -22,6 +24,8 @@ const ChatList = ({ isNewMessage }) => {
             title: 'Soporte',
             message: 'que tal sadadasdasdasdasdadasda',
             date: new Date().getHours(),
+            isImage: '',
+            documentName: '',
             user: 2
         },
         {
@@ -29,6 +33,8 @@ const ChatList = ({ isNewMessage }) => {
             title: 'Yo',
             message: 'Bien',
             date: new Date().getHours(),
+            isImage: '',
+            documentName: '',
             user: 1
         },
         {
@@ -36,41 +42,77 @@ const ChatList = ({ isNewMessage }) => {
             title: 'Soporte',
             message: 'y tuasdadadad a',
             date: new Date().getHours(),
+            isImage: '',
+            documentName: '',
             user: 2
         }
     ])
 
 
     useEffect(() => {
-        const newMessage ={
+        const newMessage = {
             id: 5,
             title: 'Yo',
-            message: isNewMessage, 
+            message: isNewMessage.message,
             date: new Date().getHours(),
+            isImage: isNewMessage.uriImage,
+            documentName: isNewMessage.documentName,
             user: 1
         }
 
-        isNewMessage != ''? setChats([...chats, newMessage]) : console.log('escriba algo que enviar')
+        isNewMessage.message != '' ? setChats([...chats, newMessage]) : console.log('escriba algo que enviar')
 
-    },[isNewMessage])
+    }, [isNewMessage])
 
-    const message = ({item}) => {
-
-        console.log({item})
+    const message = ({ item }) => {
 
         return (
-            <View style={ChatListS.container}>
-                <View style={item.user != 1 ? ChatListS.messageClient : ChatListS.messageSupport}>
-                    <View style={{ alignSelf: 'flex-start' }}>
-                        <Text style={{ fontSize: RFValue(10) }}>{item.title}</Text>
-                    </View>
+            <>
+                {item.isImage !== '' &&
+                    <View style={ChatListS.container}>
+                        <View style={item.user != 1 ? ChatListS.messageClient : ChatListS.messageSupport}>
+                            <View style={{ alignSelf: 'flex-start' }}>
+                                <Text style={{ fontSize: RFValue(10) }}>{item.title}</Text>
+                            </View>
 
-                    <View style={{ width: '70%' }}>
-                        <Text style={ChatListS.titleDescription}>{item.message}</Text>
-                        <Text style={ChatListS.time}>{item.date}</Text>
+                            <View style={{ width: '70%' }}>
+                                <Image source={{uri: item.isImage}}
+                                    style={{
+                                        height: RFValue(120),
+                                        width: RFValue(120),
+                                    }} />
+                            </View>
+                        </View>
                     </View>
-                </View>
-            </View>
+                }
+                {item.isImage === '' && item.documentName === '' &&
+                    <View style={ChatListS.container}>
+                        <View style={item.user != 1 ? ChatListS.messageClient : ChatListS.messageSupport}>
+                            <View style={{ alignSelf: 'flex-start' }}>
+                                <Text style={{ fontSize: RFValue(10) }}>{item.title}</Text>
+                            </View>
+
+                            <View style={{ width: '70%' }}>
+                                <Text style={ChatListS.titleDescription}>{item.message}</Text>
+                                <Text style={ChatListS.time}>{item.date}</Text>
+                            </View>
+                        </View>
+                    </View>
+                }
+                {item.documentName !== '' &&
+                    <View style={ChatListS.container}>
+                        <View style={item.user != 1 ? ChatListS.messageClient : ChatListS.messageSupport}>
+                            <View style={{ alignSelf: 'flex-start' }}>
+                                <Text style={{ fontSize: RFValue(10) }}>{item.title}</Text>
+                            </View>
+
+                            <View style={{ width: '70%' }}>
+                                <Text style={ChatListS.titleDescription}>{item.documentName}</Text>
+                            </View>
+                        </View>
+                    </View>
+                }
+            </>
         )
     }
 
